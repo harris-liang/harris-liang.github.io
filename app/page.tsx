@@ -46,7 +46,7 @@ export default function Home() {
             <a href="#about">About</a><a href="#research">Research</a>
             <a href="#publications">Publications</a><a href="#background">Background</a>
           </nav>
-          <a className="header-cv" href="/Haodong-Liang-CV.pdf?v=20261106" target="_blank" rel="noopener noreferrer">CV <Arrow /></a>
+          <a className="header-cv" href="/Haodong-Liang-CV.pdf?v=20261128" target="_blank" rel="noopener noreferrer">CV <Arrow /></a>
         </div>
       </header>
       <main id="main" className="page-shell">
@@ -67,7 +67,7 @@ export default function Home() {
               <a href="https://scholar.google.com/citations?user=JcLatcIAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar <Arrow /></a>
               <a href="https://www.linkedin.com/in/haodong-liang-0b852121b/" target="_blank" rel="noopener noreferrer">LinkedIn <Arrow /></a>
               <a href="https://github.com/harris-liang" target="_blank" rel="noopener noreferrer">GitHub <Arrow /></a>
-              <a href="/Haodong-Liang-CV.pdf?v=20261106" download>Download CV <span aria-hidden="true">↓</span></a>
+              <a href="/Haodong-Liang-CV.pdf?v=20261128" download>Download CV <span aria-hidden="true">↓</span></a>
             </div>
           </div>
           <div className="biography">
@@ -101,7 +101,7 @@ export default function Home() {
               <h3>Fine-tuning &amp; forgetting</h3>
               <ResearchIllustration src="/finetuning-overview.svg?v=5" alt="A conceptual comparison of supervised and reinforcement fine-tuning. SFT fits the teacher distribution over correct demonstrations, including its style preferences. RFT generates its own samples, evaluates semantic correctness, and updates using reward feedback. The lower plot is a qualitative schematic of the paper's two-task population dynamics from a perfectly fitted, style-symmetric checkpoint: SFT old-task error rises and later declines, while RFT retains zero error throughout training. The horizontal axis denotes fine-tuning steps at a fixed step size. These curves are schematic, not measured data; the zero-error RFT behavior relies on the studied population-update conditions." caption="Style imitation can induce semantic forgetting." />
               <div className="research-copy">
-                <p>Why can learning from correct demonstrations still cause a model to forget previously acquired capabilities? We study supervised fine-tuning (SFT) and reinforcement fine-tuning (RFT) on classification tasks where the same answer can be expressed in different styles. By separating semantic and style updates in a linear-softmax model, we show how fitting a teacher’s stylistic preferences can induce semantic forgetting. Under explicit conditions on population updates, we prove a finite-time forgetting gap between SFT and RFT, and support the analysis with sequential-task simulations.</p>
+                <p>Why can learning from correct demonstrations still cause a model to forget previously acquired capabilities? We study supervised fine-tuning (SFT) and reinforcement fine-tuning (RFT) on classification tasks where the same answer can be expressed in different styles. By separating semantic and style updates in a linear-softmax model, we show how fitting a teacher’s stylistic preferences can induce semantic forgetting. Under explicit conditions on population updates, we prove a finite-time forgetting gap between SFT and RFT. We observed this gap in continual learning on six real-world sentiment tasks using frozen Qwen2.5-1.5B features.</p>
               </div>
               <a className="text-link" href="https://arxiv.org/abs/2610.02437" target="_blank" rel="noopener noreferrer">Read the paper <Arrow /></a>
             </article>
@@ -151,7 +151,12 @@ export default function Home() {
               <div className="service-item"><h4>Reviewer</h4><p>ICLR (2026, 2027)<br />NeurIPS (2026)<br />IEEE Transactions on Information Theory</p></div>
               <div className="service-item"><h4>Teaching Assistant</h4><p>EEC 266 Information Theory and Coding (Fall 2025)<br />EEC 018 Digital System Design (Spring 2025)<br />EEC 161 Applied Probability (Spring 2024)</p></div>
               <h3 className="small-heading awards-heading">Selected honors</h3>
-              <ul className="honors"><li><span>2026</span>Shu Lin Graduate Student Conference Travel Award</li><li><span>2025</span>Summer Graduate Student Researcher Award</li><li><span>2023</span>University Graduate Program Fellowship</li></ul>
+              <ul className="honors">
+                <li><span>2027</span>PhD Candidacy Fellowship</li>
+                <li><span>2026</span>Shu Lin Graduate Student Conference Travel Award</li>
+                <li><span>2025</span>Summer Graduate Student Researcher Award</li>
+                <li><span>2023</span>UC Davis Graduate Program Fellowship</li>
+              </ul>
             </div>
           </div>
         </section>
