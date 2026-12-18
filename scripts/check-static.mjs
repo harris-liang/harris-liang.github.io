@@ -50,6 +50,8 @@ assert(!html.includes('<footer'), 'Bottom contact block must be removed');
 assert.equal([...html.matchAll(/class="publication"/g)].length, 5, 'Preserve all five publications');
 const publications = html.split('<section id="publications"')[1]?.split('</section>')[0];
 assert(publications?.includes('href="https://arxiv.org/abs/2610.02437"'), 'Include the SFT/RFT arXiv paper in publications');
+assert.equal([...publications.matchAll(/<h3><a href=/g)].length, 5, 'Link all five publication titles');
+assert.equal([...publications.matchAll(/<a /g)].length, 5, 'Keep only the title link for each publication');
 assert(html.includes('<title>Haodong Liang'), 'Missing page title');
 assert(/<meta name="description" content="[^"]*in-context learning, reinforcement learning, and continual learning in Transformers\."/.test(html), 'Missing research summary in the page description');
 assert(!html.includes('chatgpt.site'), 'Old hosting origin appears in exported HTML');

@@ -136,9 +136,6 @@ export default function Home() {
                   <p className="venue">{paper.venue}</p>
                   <h3><a href={paper.url} target="_blank" rel="noopener noreferrer">{paper.title}</a></h3>
                   <p className="authors">{paper.authors.map((author, index) => <span key={author}>{index > 0 && ', '}{author === 'Haodong Liang' ? <strong>{author}</strong> : author}</span>)}</p>
-                  <div className="paper-links">
-                    <a href={paper.url} target="_blank" rel="noopener noreferrer" aria-label={`Read ${paper.title}`}>Paper <Arrow /></a>
-                  </div>
                 </div>
               </article>
             ))}

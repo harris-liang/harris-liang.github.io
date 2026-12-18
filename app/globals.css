@@ -93,13 +93,11 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: 2rem; letter-spacin
 .publication:last-child { padding-bottom: .2rem; border-bottom: 0; }
 .publication-year { color: var(--muted-foreground); font-size: .875rem; padding-top: .05rem; font-variant-numeric: tabular-nums; }
 .venue { color: var(--primary); font-size: .75rem; letter-spacing: .02em; margin-bottom: .5rem; font-weight: 600; }
-.publication h3 { font-size: 1.18rem; font-weight: 600; line-height: 1.45; letter-spacing: -.016em; max-width: 51rem; }
+.publication h3 { font-size: 1.18rem; font-weight: 600; line-height: 1.45; letter-spacing: -.016em; text-wrap: pretty; }
 .publication h3 a { color: var(--foreground); }
 .publication h3 a:hover { color: var(--primary); }
 .authors { color: var(--muted-foreground); font-size: .875rem; margin-top: .5rem; line-height: 1.7; }
 .authors strong { color: var(--foreground); font-weight: 600; }
-.paper-links { display: flex; gap: 1.3rem; margin-top: .6rem; font-size: .875rem; }
-.paper-links a { padding: .35rem 0; }
 .background-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; }
 .small-heading { font-size: .9375rem; font-weight: 600; margin-bottom: 1.3rem; }
 .education-item { margin-bottom: 1.6rem; }
