@@ -8,16 +8,39 @@ assert(html.includes('Haodong Liang'), 'Missing homepage content');
 const about = html.split('<section id="about"')[1]?.split('</section>')[0];
 assert(about, 'Missing About section');
 const identity = about.split('<div class="biography">')[0];
+const contacts = identity.split('<div class="contact-links">')[1]?.split('</div>')[0];
+assert(contacts && !contacts.includes('↗'), 'Contact links should use icons without arrows');
+assert.deepEqual([...contacts.matchAll(/<svg[^>]*aria-hidden="true"[^>]*>.*?<\/svg>([^<]+)<\/a>/gs)].map(match => match[1]), ['Email', 'Google Scholar', 'LinkedIn', 'GitHub'], 'Keep a labeled icon for each contact');
+assert.equal([...html.matchAll(/href="\/Haodong-Liang-CV\.pdf/g)].length, 1, 'Keep only one CV link');
+assert(html.includes('class="header-cv" href="/Haodong-Liang-CV.pdf'), 'Keep the CV link in the header');
 assert(!identity.includes('University of California, Davis'), 'Remove the school eyebrow from the identity block');
 assert(/class="role"[^>]*>Ph\.D\. Candidate<br\s*\/?\s*>Electrical &amp; Computer Engineering<\/p><p class="location">3174 Kemper Hall<br\s*\/?\s*>Davis, California<\/p>/.test(identity), 'Place the office address directly below the Ph.D. role');
 assert.equal([...about.matchAll(/class="location"/g)].length, 1, 'Show the office address only once');
-assert(html.includes('a pretrained model'), 'Missing approved research description');
-assert(html.includes('using instrumental variables'), 'Missing regression contribution');
-assert(html.includes('with the environment'), 'Missing reinforcement-learning contribution');
-assert(html.includes('our work establishes that Transformers'), 'Missing collaborative regression wording');
-assert(html.includes('we investigate how Transformers can act as agents'), 'Missing collaborative reinforcement-learning wording');
-assert(html.includes('We address endogeneity under privacy constraints'), 'Missing collaborative privacy wording');
-assert(/<h4>Reviewer<\/h4><p>ICLR \(2026, 2027\)<br\s*\/?\s*>NeurIPS \(2026\)<br\s*\/?\s*>IEEE Transactions on Information Theory<\/p>/.test(html), 'Reviewer service must have three requested lines');
+assert(about.includes('Welcome to my homepage!'), 'Keep the homepage greeting');
+assert(about.includes('Ph.D. candidate at UC Davis ECE'), 'Missing ECE affiliation in the biography');
+assert(about.includes('solve new tasks through in-context learning') && about.includes('developing reliable AI agents'), 'Missing research interests in the biography');
+const opportunity = identity.split('<aside class="opportunity"')[1]?.split('</aside>')[0];
+assert(identity.indexOf('class="opportunity"') > identity.indexOf('class="contact-links"'), 'Place the internship announcement below the contact links');
+assert(opportunity?.includes('Open to work') && opportunity.includes('<span class="whitespace-nowrap">research internship</span> opportunities for Summer 2027'), 'Keep research internship together in the announcement');
+assert(!html.includes('Get in touch') && !opportunity.includes('<a '), 'Use the email link above the announcement');
+const research = html.split('<section id="research"')[1]?.split('</section>')[0];
+assert(research, 'Missing Research section');
+const projects = new Map([...research.matchAll(/<h3>([^<]+)<\/h3>.*?<div class="research-copy"><p>(.*?)<\/p>/gs)].map(([, heading, copy]) => [heading, copy]));
+const icl = projects.get('In-context learning');
+assert(icl?.startsWith('How can a pretrained Transformer learn from context to solve new tasks at inference time, without updating its parameters?') && icl.includes('through the lens of statistical estimation and sequential decision-making.'), 'Missing in-context learning question or task scope');
+assert(icl.includes('a looped Transformer can approximate two-stage least squares to address endogeneity using instrumental variables'), 'Missing regression contribution');
+assert(icl.includes('In our latest work, we investigate how Transformers can act as agents and implement policy improvement algorithms through closed-loop interaction with the environment'), 'Missing reinforcement-learning contribution');
+for (const [project, id, venue] of [
+  ['In-context learning', '2410.01265', 'ICLR 2025'],
+  ['In-context learning', '2605.05755', 'NeurIPS 2026'],
+  ['Fine-tuning &amp; forgetting', '2610.02437', 'ICLR 2027'],
+  ['Differential privacy', '2509.22794', 'ICLR 2026'],
+]) {
+  assert(projects.get(project)?.includes(` (<a href="https://arxiv.org/abs/${id}" target="_blank" rel="noopener noreferrer">${venue}</a>).`), `Missing sentence-end citation for ${venue}`);
+}
+assert(!/Read the paper|Related publications|class="text-link"/.test(research), 'Remove standalone links below research projects');
+assert(projects.get('Differential privacy').includes('We address endogeneity under privacy constraints'), 'Missing collaborative privacy wording');
+assert(/<h4>Reviewer<\/h4><p>ICML \(2027\), ICLR \(2026, 2027\), NeurIPS \(2026\)<br\s*\/?\s*>IEEE Transactions on Information Theory<\/p>/.test(html), 'List the three conferences together and the journal on its own line');
 assert(/<h4>Teaching Assistant<\/h4><p>EEC 266 Information Theory and Coding \(Fall 2025\)<br\s*\/?\s*>EEC 018 Digital System Design \(Spring 2025\)<br\s*\/?\s*>EEC 161 Applied Probability \(Spring 2024\)<\/p>/.test(html), 'Teaching Assistant must list the three requested courses in order');
 assert(html.includes('2023–2028 (expected)'), 'Missing updated Ph.D. education dates');
 assert(!html.includes('2023–present'), 'Remove the previous Ph.D. education date range');
@@ -28,6 +51,7 @@ assert.equal([...html.matchAll(/class="publication"/g)].length, 5, 'Preserve all
 const publications = html.split('<section id="publications"')[1]?.split('</section>')[0];
 assert(publications?.includes('href="https://arxiv.org/abs/2610.02437"'), 'Include the SFT/RFT arXiv paper in publications');
 assert(html.includes('<title>Haodong Liang'), 'Missing page title');
+assert(/<meta name="description" content="[^"]*in-context learning, reinforcement learning, and continual learning in Transformers\."/.test(html), 'Missing research summary in the page description');
 assert(!html.includes('chatgpt.site'), 'Old hosting origin appears in exported HTML');
 assert(!html.includes('localhost:'), 'Local preview origin appears in exported HTML');
 for (const [url, name] of [

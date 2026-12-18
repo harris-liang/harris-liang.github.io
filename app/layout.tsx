@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 export const metadata: Metadata = {
   title: "Haodong Liang's homepage",
-  description: 'Haodong Liang is a Ph.D. candidate at UC Davis studying the theory and mechanisms of in-context learning, reinforcement learning, and differential privacy.',
+  description: 'Haodong Liang is a Ph.D. candidate at UC Davis studying the theoretical foundations of in-context learning, reinforcement learning, and continual learning in Transformers.',
   icons: {
     icon: [
       { url: '/favicon.ico?v=hl-1', type: 'image/x-icon', sizes: '16x16 32x32 48x48' },

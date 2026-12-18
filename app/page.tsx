@@ -1,3 +1,5 @@
+import { ContactIcon } from './contact-icon';
+
 const publications = [
   { year: '2027', venue: 'ICLR 2027',
     title: 'Learning Style, Forgetting Semantics: A Case Study of SFT and RFT on Classification Tasks',
@@ -63,25 +65,23 @@ export default function Home() {
               </div>
             </div>
             <div className="contact-links">
-              <a href="mailto:hdliang@ucdavis.edu">Email <Arrow /></a>
-              <a href="https://scholar.google.com/citations?user=JcLatcIAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar <Arrow /></a>
-              <a href="https://www.linkedin.com/in/haodong-liang-0b852121b/" target="_blank" rel="noopener noreferrer">LinkedIn <Arrow /></a>
-              <a href="https://github.com/harris-liang" target="_blank" rel="noopener noreferrer">GitHub <Arrow /></a>
-              <a href="/Haodong-Liang-CV.pdf?v=20261217-3" download>Download CV <span aria-hidden="true">↓</span></a>
+              <a href="mailto:hdliang@ucdavis.edu"><ContactIcon name="email" />Email</a>
+              <a href="https://scholar.google.com/citations?user=JcLatcIAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><ContactIcon name="scholar" />Google Scholar</a>
+              <a href="https://www.linkedin.com/in/haodong-liang-0b852121b/" target="_blank" rel="noopener noreferrer"><ContactIcon name="linkedin" />LinkedIn</a>
+              <a href="https://github.com/harris-liang" target="_blank" rel="noopener noreferrer"><ContactIcon name="github" />GitHub</a>
             </div>
+            <aside className="opportunity" aria-label="Work interests">
+              <div className="opportunity-label"><span className="status-dot" /> Open to work</div>
+              <p>I am actively looking for <span className="whitespace-nowrap">research internship</span> opportunities for Summer 2027.</p>
+            </aside>
           </div>
           <div className="biography">
             <h2 className="about-heading">About me</h2>
-            <p className="bio-lead">Welcome to my homepage! I am a Ph.D. candidate at UC Davis, advised by Professors <a className="person-name" href="https://faculty.engineering.ucdavis.edu/lai/" target="_blank" rel="noopener noreferrer">Lifeng Lai</a> and <a className="person-name" href="https://sites.google.com/view/kriznakumar/home" target="_blank" rel="noopener noreferrer">Krishnakumar Balasubramanian</a>.</p>
+            <p className="bio-lead">Welcome to my homepage! I am a Ph.D. candidate at UC Davis ECE, advised by Professors <a className="person-name" href="https://faculty.engineering.ucdavis.edu/lai/" target="_blank" rel="noopener noreferrer">Lifeng Lai</a> and <a className="person-name" href="https://sites.google.com/view/kriznakumar/home" target="_blank" rel="noopener noreferrer">Krishnakumar Balasubramanian</a>.</p>
             <p>I am interested in how large language models (LLMs) develop the ability to solve new tasks through in-context learning: at inference time, an LLM agent can learn from context to discover patterns, make predictions, or use feedback to guide its next decision—all without updating its parameters. To understand how these capabilities arise, I study which machine learning algorithms can be encoded in the Transformer model (the building-block of LLM), and under what conditions training enables Transformer models to develop this ability.</p>
-            <p>More broadly, I am excited about developing reliable LLM agents, from pre-training to fine-tuning.</p>
+            <p>My long-term goal is to translate theoretical insights into scalable methods for developing reliable AI agents, from pre-training to fine-tuning.</p>
           </div>
         </section>
-        <aside className="opportunity" aria-label="Work interests">
-          <div className="opportunity-label"><span className="status-dot" /> Open to work</div>
-          <p>I am actively looking for research internship opportunities for Summer 2027.</p>
-          <a href="mailto:hdliang@ucdavis.edu">Get in touch <Arrow /></a>
-        </aside>
         <section id="research" className="section" aria-labelledby="research-heading">
           <div className="section-heading"><p className="section-index">01</p><h2 id="research-heading">Research</h2></div>
           <div className="research-grid">
@@ -93,25 +93,36 @@ export default function Home() {
                 <img className="icl-spot icl-spot-carrot" src="/illustrations/icl-carrot.png" alt="" aria-hidden="true" width={72} height={72} loading="lazy" decoding="async" />
               </ResearchIllustration>
               <div className="research-copy">
-                <p>In-context learning refers to a pretrained model’s ability to learn from contextual information and adapt to new tasks at inference time. We study the theoretical foundations of Transformers’ in-context learning ability in linear regression and reinforcement learning. For in-context linear regression, our work establishes that Transformers can address endogeneity using instrumental variables. For in-context reinforcement learning, we investigate how Transformers can act as agents and implement policy-improvement algorithms through closed-loop interaction with the environment.</p>
+                <p>
+                  How can a pretrained Transformer learn from context to solve new tasks at inference time, without updating its parameters?
+                  We study this question through the lens of statistical estimation and sequential decision-making.
+                  We show that a looped Transformer can approximate two-stage least squares to address endogeneity using instrumental variables (<a href="https://arxiv.org/abs/2410.01265" target="_blank" rel="noopener noreferrer">ICLR 2025</a>).
+                  In our latest work, we investigate how Transformers can act as agents and implement policy improvement algorithms through closed-loop interaction with the environment (<a href="https://arxiv.org/abs/2605.05755" target="_blank" rel="noopener noreferrer">NeurIPS 2026</a>).
+                </p>
               </div>
-              <a className="text-link" href="#publications">Related publications <span aria-hidden="true">↓</span></a>
             </article>
             <article className="research-item">
               <h3>Fine-tuning &amp; forgetting</h3>
               <ResearchIllustration src="/finetuning-overview.svg?v=5" alt="A conceptual comparison of supervised and reinforcement fine-tuning. SFT fits the teacher distribution over correct demonstrations, including its style preferences. RFT generates its own samples, evaluates semantic correctness, and updates using reward feedback. The lower plot is a qualitative schematic of the paper's two-task population dynamics from a perfectly fitted, style-symmetric checkpoint: SFT old-task error rises and later declines, while RFT retains zero error throughout training. The horizontal axis denotes fine-tuning steps at a fixed step size. These curves are schematic, not measured data; the zero-error RFT behavior relies on the studied population-update conditions." caption="Style imitation can induce semantic forgetting." />
               <div className="research-copy">
-                <p>Why can learning from correct demonstrations still cause a model to forget previously acquired capabilities? We study supervised fine-tuning (SFT) and reinforcement fine-tuning (RFT) on classification tasks where the same answer can be expressed in different styles. By separating semantic and style updates in a linear-softmax model, we show how fitting a teacher’s stylistic preferences can induce semantic forgetting. Under explicit conditions on population updates, we prove a finite-time forgetting gap between SFT and RFT. We observed this gap in continual learning on six real-world sentiment tasks using frozen Qwen2.5-1.5B features.</p>
+                <p>
+                  Why can learning from correct demonstrations still cause a model to forget previously acquired capabilities?
+                  We study supervised fine-tuning (SFT) and reinforcement fine-tuning (RFT) on classification tasks where the same answer can be expressed in different styles.
+                  By separating semantic and style updates, we show how fitting a teacher’s stylistic preferences can induce semantic forgetting.
+                  Under explicit conditions, we prove a finite-time forgetting gap between SFT and RFT, and observed this gap in continual learning on six real-world sentiment tasks using features extracted from <span className="whitespace-nowrap">the Qwen2.5-1.5B model</span> (<a href="https://arxiv.org/abs/2610.02437" target="_blank" rel="noopener noreferrer">ICLR 2027</a>).
+                </p>
               </div>
-              <a className="text-link" href="https://arxiv.org/abs/2610.02437" target="_blank" rel="noopener noreferrer">Read the paper <Arrow /></a>
             </article>
             <article className="research-item">
               <h3>Differential privacy</h3>
               <ResearchIllustration src="/privacy-concept-paper.svg" alt="Datasets D and D prime differ only in one highlighted record, labeled a and b. Both are processed separately by the same randomized algorithm M. Solid and dashed curves illustrate nearby output distributions under a privacy guarantee, not experimental results." caption="Changing one record has a limited effect on the output distribution." />
               <div className="research-copy">
-                <p>Differential privacy provides formal guarantees that limit how much an individual’s data can influence an algorithm’s output. We address endogeneity under privacy constraints by developing a noisy two-stage gradient descent algorithm with zero-concentrated differential privacy guarantees and finite-sample convergence rates.</p>
+                <p>
+                  Differential privacy provides formal guarantees that limit how much an individual’s data can influence an algorithm’s output.
+                  We address endogeneity under privacy constraints by developing a noisy two-stage gradient descent algorithm for instrumental variable regression.
+                  We establish zero-concentrated differential privacy guarantees and finite-sample convergence rates (<a href="https://arxiv.org/abs/2509.22794" target="_blank" rel="noopener noreferrer">ICLR 2026</a>).
+                </p>
               </div>
-              <a className="text-link" href="https://arxiv.org/abs/2509.22794" target="_blank" rel="noopener noreferrer">Read the paper <Arrow /></a>
             </article>
           </div>
         </section>
@@ -148,7 +159,7 @@ export default function Home() {
             </div>
             <div>
               <h3 className="small-heading">Academic service</h3>
-              <div className="service-item"><h4>Reviewer</h4><p>ICLR (2026, 2027)<br />NeurIPS (2026)<br />IEEE Transactions on Information Theory</p></div>
+              <div className="service-item"><h4>Reviewer</h4><p>ICML (2027), ICLR (2026, 2027), NeurIPS (2026)<br />IEEE Transactions on Information Theory</p></div>
               <div className="service-item"><h4>Teaching Assistant</h4><p>EEC 266 Information Theory and Coding (Fall 2025)<br />EEC 018 Digital System Design (Spring 2025)<br />EEC 161 Applied Probability (Spring 2024)</p></div>
               <h3 className="small-heading awards-heading">Selected honors</h3>
               <ul className="honors">
