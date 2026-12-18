@@ -1,3 +1,4 @@
+import { Download } from 'lucide-react';
 import { ContactIcon } from './contact-icon';
 
 const publications = [
@@ -23,8 +24,6 @@ const publications = [
     url: 'https://www.nature.com/articles/s41467-023-36637-3' },
 ];
 
-function Arrow() { return <span className="arrow" aria-hidden="true">↗</span>; }
-
 function ResearchIllustration({ src, alt, caption, children }: { src: string; alt: string; caption: string; children?: React.ReactNode }) {
   return (
     <figure className="research-illustration">
@@ -48,7 +47,9 @@ export default function Home() {
             <a href="#about">About</a><a href="#research">Research</a>
             <a href="#publications">Publications</a><a href="#background">Background</a>
           </nav>
-          <a className="header-cv" href="/Haodong-Liang-CV.pdf?v=20261217-3" target="_blank" rel="noopener noreferrer">CV <Arrow /></a>
+          <a className="header-cv" href="/Haodong-Liang-CV.pdf?v=20261217-3" target="_blank" rel="noopener noreferrer">
+            CV <Download size={16} aria-hidden="true" />
+          </a>
         </div>
       </header>
       <main id="main" className="page-shell">
